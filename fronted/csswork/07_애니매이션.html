@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>태그 이동시키지</h3>
+    <p>translate()함수를 이용해서 변경시키기</p>
+    <style>
+        .translate:active{
+            transform: translate(200px, 200px);
+        }
+        .translateX:active{
+            transform:translateX(200px)
+        }
+        .translateY:active{
+            transform:translateY(200px)
+        }
+    </style>
+    <img src="./images/거인냥코.JPG" alt="" width="" height="" class="translate transition"><br>
+    <img src="./images/고래냥코.JPG" alt="" width="" height="" class="translateX transition"><br>
+    <img src="./images/도마뱀냥코.JPG" alt="" width="" height="" class="translateY transition"><br>
+    <br><br><br><br>
+
+    <h3>확대하기</h3>
+    <div class="container">
+        <p class="scale transition">오늘은 토요일 집에서 쉬고 싶은데 수업듣고 있네..</p>
+        <p class="scale-x">오늘은 토요일 집에서 쉬고 싶은데 수업듣고 있네..</p>
+        <p class="scale-y">오늘은 토요일 집에서 쉬고 싶은데 수업듣고 있네..</p>
+        <img src="./images/고무냥코.JPG" alt="" width="200px" height="300px" class="translateY scale">
+    </div>
+    <style>
+        .container{
+            margin: 30px;
+        }
+        .scale:hover{
+            transform: scale(1.5);
+        }
+        .scale-x:hover{
+            transform: scale(1.5);
+        }
+        .scale-y:hover{
+            transform: scale(1.5);
+        }
+    </style>
+
+    <h3>회전</h3>
+    <div class="container2">
+        <img src="./images/기본냥코.JPG" alt="" width="200px" height="200px" class="rotate"><br>
+        <img src="./images/기본냥코.JPG" alt="" width="200px" height="200px" class="rotate-x"><br>
+        <img src="./images/기본냥코.JPG" alt="" width="200px" height="200px" class="rotate-y"><br>
+    </div>
+    <style>
+        .rotate:active{
+            transform: perspective(200px) rotate(45deg);
+        }
+        .rotate-x:active{
+            transform: perspective(200px) rotateX(45deg);
+        }
+        .rotate-y:active{
+            transform: perspective(200px) rotateY(45deg);
+        }
+    </style>
+
+    <h3>트랜지션</h3>
+    <p>
+        변형이 천천히 진행되게 하는 것
+        transition-property : 적용할 css속성설정
+        transitive-duration : (n)s
+    </p>
+    <div class="box transition"></div>
+    <style>
+        .box{
+            width: 100px;
+            height: 100px;
+            background-color: magenta;
+        }
+        .box:hover{
+            background-color: lime;
+            width: 200px;
+            height: 200px;
+        }
+        .transition{
+            transition-property: background-color, width, height, transform;
+            transition-duration: 2s;
+        }
+    </style>
+
+    <nav>
+        <ul>
+            <li><a href="">소개</a></li>
+            <li><a href="">기술스택</a></li>
+            <li><a href="">프로젝트</a></li>
+            <li><a href="">연구</a></li>   
+        </ul>
+    </nav>
+    <br><br><br>
+    <style>
+        nav>ul{
+            display: flex;
+            list-style-type: none;
+            padding: 0;
+            justify-content: space-evenly;
+        }
+        nav a{
+            text-decoration: none;
+            color: lightgreen;
+            font-size: 35px;
+            font-weight: bolder;
+            letter-spacing: 10px;
+        }
+        nav li>a:hover{
+            color: lime;
+        }
+        nav li:hover{
+            transform: perspective(200px) scale(1.5);
+        }
+        nav li, nav a{
+            transition-property: transform, color;
+            transition-duration: 0.5s
+        }
+    </style>
+
+    <h3>애니매이션</h3>
+    <style>
+        @keyframes ani {
+            to{
+                color: lime;
+            }from{
+                color: magenta;
+            }
+        }
+        .anitarget{
+            animation-name: ani;
+            animation-duration: 0.3s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+        @keyframes ani2{
+            10%{
+                color: lime;
+                transform: scale(1.5);
+                transform:translate(200px, 200px)
+            }
+            20%{
+                color: magenta;
+                transform: rotate(180deg);
+                /* transform: scale(0.5); */
+            }
+            50%{
+                background-color: red;
+                color: yellow;
+            }
+            70%{
+                font-size: 40px;
+                transform:translate(-200px, -200px)
+            }
+            100%{
+                letter-spacing: 50px;
+            }
+        }
+        .anitarget2{
+            animation-name: ani2;
+            animation-duration: 3s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+    </style>
+
+    <h3 class="anitarget">이제 css끝! 아쉽다</h3>
+    <h3 class="anitarget2">진짜 끝</h3>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>레이아웃</h2>
+    <p>
+        페이지에 태그들을 배치하는 css설정들
+    </p>
+
+    <h3>태그의 크기를 설정</h3>
+    <p>
+        height : 높이<br>
+        width : 폭<br>
+        속성값 : 상대(%), 절대(px)<br>
+        min-height, max-height : <br>
+        min-width, max-width : <br>
+    </p>
+    <div id="container">
+        <div class="container1">
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+        </div>
+        <div class="container2">
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+            <p>너왜 공간이 없어</p>
+        </div>
+    </div>
+    <style>
+        .container1 {
+            height: 200px;
+            width: 300px;
+            border: 1px solid red;
+            overflow: scroll;
+        }
+
+        .container2 {
+            /* auto */
+            /* height: 50%; */
+            width: 70%;
+            min-height: 50px;
+            border: 1px solid red;
+        }
+    </style>
+
+    <h2>태그를 출력하는 방식설정</h2>
+    <p>
+        display속성을 설정
+        block, inline, inline-block, none
+    </p>
+    <div class="container3">
+        <button onclick="removeElement()">삭제</button>
+        <a href="">test1</a>
+        <a href="">test2</a>
+        <a href="">test3</a>
+        <a href="">test4</a>
+    </div>
+    <div class="display-inline">div</div>
+    <a href="" class="display-none">1</a>
+    <a href="">2</a>
+    <a href="">3</a>
+    <style>
+        .display-inline {
+            display: inline;
+        }
+
+        .container3>a {
+            display: block;
+        }
+
+        .display-none {
+            visibility: hidden;
+            /* display: none; */
+        }
+    </style>
+    <script>
+        const removeElement = () => {
+            const aTag = document.querySelector(".container3>a")
+            // aTag.style.display='none';
+            aTag.style.visibility = 'hidden'
+        }
+    </script>
+
+    <h2>여백속성 설정하기</h2>
+    <p>
+        margin : 태그 사이의 간격을 설정<br>
+        padding : 테두리와 내용의 간격을 설절<br>
+        border : 테두리 설정<br>
+    </p>
+    <style>
+        /* *{
+            margin: 0;
+            padding: 0;
+        } */
+        .padding-test {
+            /* padding: 10px; */
+            /* padding-left: 10px; */
+            /* padding-top: 10px; */
+            /* left top right bottom */
+            /* padding: 5px 3px 10px 6px; */
+            padding: 5px 10px;
+        }
+
+        .margin-test {
+            margin: 10px;
+        }
+
+        .container4>span {
+            border: 1px solid red;
+        }
+    </style>
+    <div class="container4">
+        <p class="padding-test">여백설정하자</p>
+        <span class="margin-test">span1</span>
+        <span class="margin-test">span2</span>
+        <span class="margin-test">span3</span>
+    </div>
+
+    <header>
+        <nav>
+            <ul>
+                <li>메인화면</li>
+                <li>게시판</li>
+                <li>갤러리</li>
+                <li>자료실</li>
+            </ul>
+        </nav>
+    </header>
+    <style>
+        header li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        header ul {
+            padding: 0;
+        }
+    </style>
+
+    <h2>포지셔닝</h2>
+    <p>태그를 페이지의 원하는 위치에 배치하는 것</p>
+    <p>
+        position : relative, absolute, static(기본)
+        top, left, right, bottom속성
+    </p>
+    <div class="parent">
+        <div class="child relative">div1</div>
+        <div class="child absolute">div2</div>
+        <img src="./images/거인냥코.JPG" alt="" class="fixed">
+    </div>
+
+    <style>
+        .parent {
+            width: 400px;
+            height: 400px;
+            border: 1px solid green;
+            /* position: absolute; */
+        }
+
+        .child {
+            width: 150px;
+            height: 150px;
+            border: 1px solid magenta;
+        }
+
+        .relative {
+            position: relative;
+            top: 100px;
+            left: 100px;
+        }
+        .absolute{
+            position: absolute;
+            top: 50px;
+            left: 50px;
+        }
+        .fixed{
+            /* position: fixed;
+            top: 50px;
+            left: 40px; */
+        }
+    </style>
+
+    <h2>중첩배치된 태그의 순서를 부여</h2>
+    <p>
+        z-index속성
+    </p>
+    <div class="zindex-con">
+        <div class="z1"></div>
+        <div class="z2"></div>
+        <div class="z3"></div>
+    </div>
+    <style>
+        .zindex-con{
+            position: relative;
+            height: 300px;
+            width: 800px;
+        }
+        .zindex-con>div{
+            width: 100px;
+            height: 100px;
+            position: absolute;
+        }
+        .z1{
+            background-color: magenta;
+            top: 10px;
+            left: 10px;
+            z-index: 300;
+        }
+        .z2{
+            background-color: lime;
+            top: 20px;
+            left: 20px;
+            z-index: 400;
+        }   
+        .z3{
+            background-color: blue;
+            top: 30px;
+            left: 30px;
+            z-index: 500;
+        }
+    </style>
+
+    <h3>태그를 왼쪽, 오른쪽으로 배치</h3>
+    <p>
+        float속성<br>
+        left, right
+    </p>
+    <div class="container5">
+        <div class="left">
+            <img src="./images/기본냥코.JPG" alt="냥코" width="70" height="70">
+        </div>
+        <div class="right">
+            <input type="text">
+            <input type="text">
+        </div>
+        <p class="clear">안녕하세요</p>
+    </div>
+    
+    <style>
+        .container5{
+            border: 1px solid red;
+        }
+        .left{
+            float: left;
+        }
+        .right{
+            float: right;
+        }
+        .clear{
+            clear: both;
+        }
+    </style>
+
+    <h3>display:flex속성</h3>
+    <p>
+        자식태그들을 flexible하게 설정하는 속성
+    </p>
+    <p>
+        flex-direction : 자식태그 배치방향(가로-column, 세로-row(기본))<br>
+        justify-content : row 수평정렬 column 수직정렬<br>
+        align-item : row 수직정렬 column 수평정렬<br>
+        start(left/top), center, end(right/bottom)<br>
+        space-between, space-evenly, space-around<br>
+    </p>
+    <div class="container6">
+        <!-- div{div$}*5 -->
+        <div>div1</div>
+        <div>div2</div>
+        <div>div3</div>
+        <div>div4</div>
+        <div>div5</div>
+    </div>
+    <style>
+        .container6{
+            border: 1px dotted red;
+            width: 100%;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            /* justify-content: center; */
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .container6>div{
+            border: 1px solid green;
+            width: 100px;
+            height: 100px;
+            /* margin-right: 5%; */
+        }
+    </style>
+    <br>
+
+    <div class="header-container">
+        <div class="flex-center">
+            <img src="./images/기본냥코.JPG" alt="" width="80" height="80">
+        </div>
+        <div id="header-title" class="flex-center">
+            <h2>경남대 멋지다</h2>
+        </div>
+        <div class="flex-center">
+            <!-- form>input[type=text name=id]+input[type=password name=password] -->
+            <form action="">
+                <div>
+                    <input type="text" name="id" placeholder="id를 입력하세요">
+                    <input type="password" name="password" placeholder="패스워드를 입력하세요">
+                </div>
+                <div>
+                    <input type="submit" name="로그인">
+                    <input type="reset" name="취소">
+                </div>
+                
+            </form>
+        </div>
+    </div>
+    <style>
+        .header-container{
+            width: 100%;
+            height: 200px;
+            border: 1px solid red;
+            display: flex;
+            /* flex-direction: row-reverse; */
+            justify-content: space-between;
+        }
+        .header-container>div{
+            border: 1px solid blue;
+        }
+        .header-container>div:first-child{
+            width: 20%;
+        }
+        #header-title{
+            width: 60%;
+        }
+        .header-container>div:last-child{
+            width: 20%;
+        }
+        .flex-center{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        div>form>div:first-child{
+            display: flex;
+            flex-direction: column;
+        }
+        div>form>div:last-child{
+            display: flex;
+            justify-content: end;
+        }
+    </style>
+</body>
+
+</html>

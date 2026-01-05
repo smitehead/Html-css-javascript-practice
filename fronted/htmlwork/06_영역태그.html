@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* div{
+            border: 1px solid red;
+        } */
+        span {
+            color: red;
+        }
+
+        .container {
+            width: 100%;
+            border: 1px solid red;
+        }
+
+        #header {
+            height: 200px;
+            display: flex;
+            justify-content: space-between;
+        }
+        #logo>img{
+            border-radius:100;
+        }
+        #title, #login {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        #container {
+            height: 500px;
+        }
+
+        #footer {
+            height: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>div1</div>
+    <div>div2</div>
+    <div id="menu">
+        <div id="nav"></div>
+        <ul>
+            <li>나의 <span>홈</span>페이지</li>
+            <li>
+                <span>i</span>
+            </li>
+            <li>i</li>
+            <li>i</li>
+            <li>i</li>
+        </ul>
+    </div>
+    <div id="login-container">
+        <input type="text"><br>
+        <input type="password">
+    </div>
+    <div id="header" class="container">
+    <!-- <header></header> -->
+        <div id="logo">
+            <img src="https://www.kyungnam.ac.kr/sites/ko/images/sub/school-logo.png" alt="로고" width="200" height="200">
+        </div>
+        <div id="title">
+            <h1>이것만 하고 수업 끝</h1>
+            <div>
+                <ul>
+                    <li>home1</li>
+                    <li>home2</li>
+                    <li>home3</li>
+                    <li>home4</li>
+                </ul>
+            </div>
+        </div>
+        <div id="login">
+            <table>
+                <tr>
+                    <td>아이디</td>
+                    <td>
+                        <input type="text">
+                    </td>
+                </tr>
+                <tr>
+                    <td>패스워드</td>
+                    <td>
+                        <input type="password">
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div id="content" class="container">
+
+    </div>
+    <div id="footer" class="container">
+
+    </div>
+
+    <h2>시멘틱태그</h2>
+    <p>
+        구조화된 태그들...
+    </p>
+    <p>
+        header : 헤더영역 설정<br>
+        footer : 풋터영역 설정<br>
+        article : 내용 (컨텐츠)<br>
+        section : 내용 (article를 구분)<br>
+        nav : 메뉴, 다른페이로 연결하는 태그영역<br>
+        aside : 사이드메뉴, 광고영역
+    </p>
+</body>
+
+</html>

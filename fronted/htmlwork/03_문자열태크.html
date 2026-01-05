@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <title>나의 세번째 페이지</title>
+</head>
+
+<body>
+    <h2>헤더태그</h2>
+    <p>
+        페이지에서 제목을 표시할때 사용하는 태그
+        hn으로 작성, 진하게 표시, 글자크기 변경
+    </p>
+    <h1>h1</h1>
+    <h2>h2</h2>
+    <h3>h3</h3>
+    <h4>h4</h4>
+    <h5>h5</h5>
+    <h6>h6</h6>
+
+    <h2>문장태크</h2>
+    <P>문장을 출력하는 P테그</P>
+    <P>문장을 출력하는 P테그</P>
+    <P>문장을 출력하는 P테그</P>
+    
+    <h2>글자 띄어쓰기</h2>
+    <p>안녕        하세요             저는        박종권       입니다.</p>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;안녕</p>
+
+    <h2>개행하기</h2>
+    <p>br태그를 이용한다</p>
+    <p>
+        안녕하세요 
+        저는 박종권입니다.
+        나이는 25살입니다.
+    </p>
+    <p>
+        안녕하세요<br>
+        저는 박종권입니다.<br>     
+        나이는 25살입니다.<br>
+    </p>
+    <input type="text"><br><br>
+    <input type="text"><br><br> 
+    <input type="text"><br>
+
+    <h2>태그에 사용하는 속성</h2>
+    <p>시작태그에 속성명=속성값으로 설정</p>
+    <p>
+        공통으로 설정하는 속성들<br>
+        id: 태그에 이름 부여하는 것 -> 페이지 내에서 유일한 값, 다수값 설정 불가능<br>
+        class: 태그에 이름(그룹) 부여하는 것 -> 다수 설정이 가능, 중복가능<br>
+        style: 태그 개별로 css를 적용할때 사용<br>
+        data-000: 태그에 필요한 데이터를 저장할때 -> 태그에 설정될 정보를 전달<br>
+    </p>
+    
+    <h3 id="title">html id 속성</h3>
+    <h4 class="a c">a-class</h4>
+    <span class="a">a-class</span>
+    <p class="c">c-class</p>
+    <h5 class="c">나는 새로운 녀석</h5>
+    <style>
+        .c{
+            color: purple;
+            background-color: skyblue;
+        }
+    </style>
+    <script>
+        document.getElementById("title")
+        .addEventListener("click", ()=>{
+            alert("클릭했네!");
+        })
+    </script>
+
+    <h3 class="text-danger">이건 그냥 문자열이야</h3>
+
+    <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+
+    <div style="height: 100px; width: 100px; border: 1px solid red;">div</div>
+</body>
+
+</html>

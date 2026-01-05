@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Dongle&display=swap" rel="stylesheet">
+    <title>Document</title>
+    <style>
+        *:not(input) {
+            background-color: beige;
+            color: navy;
+            font-family: "Dongle";
+        }
+
+        /* header,
+        section,
+        footer {
+            border: 1px solid red;
+        } */
+
+        header {
+            width: 100%;
+            height: 100px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #logo-container {
+            width: 15%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #logo-container>img {
+            border-radius: 100%;
+        }
+
+        #title-container {
+            width: 60;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #login-container {
+            width: 25%;
+            /* border: 1px solid blue; */
+        }
+
+        #login-container div:first-child {
+            display: flex;
+            flex-direction: column;
+            padding-left: 5%;
+            padding-right: 5%;
+            height: 70px;
+            justify-content: space-evenly;
+            /* border: 1px solid green; */
+        }
+
+        #login-container div:last-child {
+            display: flex;
+            justify-content: end;
+            padding-right: 5%;
+        }
+
+        section {
+            width: 100%;
+            height: 500px;
+            display: flex;
+        }
+        aside{
+            width: 15%;
+        }
+        aside>ul{
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            list-style-type: none;
+            padding: 0;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+        aside li{
+            font-size: 30px;
+            font-weight: bolder;
+        }
+        article{
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            overflow: auto;
+        }
+        .product{
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1.5%;
+            /* border: 1px solid navy; */
+        }
+        .product>*{
+            margin: 0;
+            padding: 0;
+        }
+        .product img{
+            border-radius: 100%;
+
+        }
+        .product img:hover{
+            transform: perspective(200px) rotateX(360deg);
+            transition-property: transform;
+            transition-duration: 0.3s;
+        }
+        .product h5:last-child{
+            text-align: right;
+            width: 50%;
+        }
+        footer {
+            width: 100%;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        @keyframes menu {
+            to{
+                transform: translate(3px);
+                color: magenta;
+                text-decoration: overline;
+            }from{
+                transform: translate(-3px);
+                color: lime;
+                text-decoration: overline;
+            }
+        }
+        aside li:hover{
+            animation: menu 0.5s infinite alternate;
+        }
+        aside li{
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div id="logo-container">
+            <img src="./images/기본냥코.JPG" alt="냥코" width="80" height="80">
+        </div>
+        <div id="title-container">
+            <h1>냥코대전쟁</h1>
+        </div>
+        <div id="login-container">
+            <form action="">
+                <div>
+                    <input type="text" name="userId">
+                    <input type="password" name="password">
+                </div>
+                <div>
+                    <input type="submit" value="로그인">&nbsp; &nbsp;
+                    <input type="reset" value="취소">
+                </div>
+            </form>
+        </div>
+    </header>
+    <section>
+        <aside>
+            <ul>
+                <li>HOME</li>
+                <li>BOARD</li>
+                <li>PRODUCT</li>
+                <li>Q&A</li>
+            </ul>
+        </aside>
+        <article>
+            <div class="product">
+                <img src="./images/도마뱀냥코.JPG" alt="" width="150" height="150">
+                <h4>도마뱀냥코</h4>
+                <h5>원거리, 범위</h5>
+                <h5>1200원</h5>
+            </div>
+            <div class="product">
+                <img src="./images/도마뱀냥코.JPG" alt="" width="150" height="150">
+                <h4>도마뱀냥코</h4>
+                <h5>원거리, 범위</h5>
+                <h5>1200원</h5>
+            </div>
+            <div class="product">
+                <img src="./images/도마뱀냥코.JPG" alt="" width="150" height="150">
+                <h4>도마뱀냥코</h4>
+                <h5>원거리, 범위</h5>
+                <h5>1200원</h5>
+            </div>
+            <div class="product">
+                <img src="./images/도마뱀냥코.JPG" alt="" width="150" height="150">
+                <h4>도마뱀냥코</h4>
+                <h5>원거리, 범위</h5>
+                <h5>1200원</h5>
+            </div>
+            <div class="product">
+                <img src="./images/도마뱀냥코.JPG" alt="" width="150" height="150">
+                <h4>도마뱀냥코</h4>
+                <h5>원거리, 범위</h5>
+                <h5>1200원</h5>
+            </div>
+            <div class="product">
+                <img src="./images/도마뱀냥코.JPG" alt="" width="150" height="150">
+                <h4>도마뱀냥코</h4>
+                <h5>원거리, 범위</h5>
+                <h5>1200원</h5>
+            </div>
+        </article>
+    </section>
+    <footer>
+        <h1>PONOS</h1>
+    </footer>
+</body>
+
+</html>
