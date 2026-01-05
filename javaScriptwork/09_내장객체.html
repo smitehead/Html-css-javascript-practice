@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h3>기본제공하는 함수들</h3>
+    <p>Object, string, array, number, data</p>
+    <script>
+        let obj1 = { name: "박종권", age: 19, gender: "남", hobby: ["운동", "코딩", "독서"] };
+        console.log(obj1.hasOwnProperty("height"));
+        console.log(obj1.toString());
+        console.log(obj1.valueOf());
+    </script>
+    <h3>String객체</h3>
+    <script>
+        //자바에서 제공하는 api
+        let str = "adeLNmonUBLlnjIILfjd"
+        result = str.toLowerCase();
+        console.log(result);
+        result = str.toUpperCase();
+        console.log(result);
+
+        str = "banana";
+        result = str.replace("a", "i");
+        console.log(result);
+        result = str.replaceAll("a", "i");
+        console.log(result);
+
+        result = str.includes("a");
+        console.log(result);
+
+        str = "유병승, 하승우, 오수환, 강민주, 김재민, 박종권, 김태우, 이경민";
+        result = str.split(",");
+        console.log(result);
+    </script>
+
+    <h3>Number객체</h3>
+    <script>
+        result=100-"100원";
+        console.log(result);
+        if (Number.isNaN(NaN)) {
+            console.log("계산안됨");
+        }
+        let num=100;
+        console.log(Number.isInteger(num));
+    </script>
+
+    <h3>Math</h3>
+    <script>
+        console.log(Math.floor(12.345612));
+        console.log(Math.floor(Math.random()*10));
+    </script>
+
+    <h4>Date객체</h4>
+    <input type="datetime-local" id="date">
+    <button onclick="checkDate()">날짜확인</button>
+    <script>
+        function checkDate(){
+            const d=document.getElementById("date").value;
+            console.log(d);
+            console.log(new Date(d));
+        }
+        let today=new Date();
+        console.log(today);
+        console.log(today.getFullYear());
+        console.log(today.getMonth()+1);
+        console.log(today.getDate());
+        console.log(today.getHours());
+        console.log(today.getMinutes());
+        console.log(today.getSeconds());
+
+        birthDay=new Date(2002,4-1,10);
+        console.log(birthDay);
+        birthDay.setFullYear(1999);
+        console.log(birthDay);
+        console.log(birthDay.toDateString());
+        console.log(birthDay.toTimeString());
+        console.log(birthDay.toJSON());
+    </script>
+
+    <h3>eval()함수</h3>
+    <textarea name="code" id="code"></textarea>
+    <button onclick="testEval()">실행</button>
+    <script>
+        function testEval(){
+            const code=document.getElementById("code").value;
+            console.log(code);
+            eval(code);
+        }
+    </script>
+</body>
+</html>

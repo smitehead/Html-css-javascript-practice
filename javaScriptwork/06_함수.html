@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>함수</title>
+</head>
+
+<body>
+    <h2>선언적 함수 이용하기</h2>
+    <script>
+        basicFunc(); //호이스팅으로 가능!
+        function basicFunc() {
+            console.log("우와 내가 선언한 첫 함수");
+        }
+        // 함수 호출하기
+        // basicFunc();
+
+        //매개변수 있는 함수 선언
+        // function paramFunc2(let name){} (x)
+        function paramFunc(name, age, gender) {
+            // console.log(name, age, gender);
+            console.log(name.substring(1) + " " + (age - 2) + ' ' + gender)
+        }
+
+        paramFunc("박종권", 25, "남자");
+        paramFunc(1, 2, 3);
+    </script>
+
+    <h3>매개변수에 기본값 대입하기</h3>
+    <script>
+        function paramFunc2(name = "홍길동", age = 10, hobby = []) {
+            //전달된 매개변수를 모두 관리하는 객체 arguments
+            console.log(arguments);
+            for (let i = 0; i < arguments.length; i++) {
+                console.log(arguments[i])
+
+            }
+
+            console.log(name + " " + age);
+            hobby.forEach((e, i) => {
+                console.log(i + " " + e);
+            });
+        }
+        //매개변수의 인수를 다 전달하지 않아도 호출이 가능
+        paramFunc2("유병승", 19);
+        //매개변수의 인수를 더 많이 전달해도 호출이 가능
+        paramFunc2('박종권', 25, ["운동", "게임"], 1, 23, 4, 5);
+    </script>
+
+    <h3>중복선언이 가능함</h3>
+    <script>
+        // function basicFunc(title) {
+        //     console.log(title);
+        // }
+        basicFunc("test");
+
+        const basicFunc = function (title) {
+            console.log(title);
+        }
+    </script>
+
+    <div id="container">
+        <table></table>
+        <div id="input-container">
+            <input type="text">
+            <input type="text">
+            <input type="text">
+            <button onclick="saveData()">저장</button>
+        </div>
+    </div>
+    <script>
+        function saveData() {
+            let result = "<tr>";
+            document.querySelectorAll("#input-container>input").forEach(element => {
+                result += addTr(element.value)
+            });
+            document.querySelector("#container>table").innerHTML += result;
+        }
+        function addTr(value) {
+            return "<td>" + value + "</td>";
+        }
+    </script>
+
+    <h3>익명함수 이용하기</h3>
+    <script>
+        // annoFunc(); 호이스팅 안됨
+        // function(){}
+        // 변수(매개변수)에 저장, 자동실행 시킴
+        var annoFunc = function () {
+            console.log("익명함수")
+        }
+        annoFunc();
+
+        var annoFunc = function () {
+            console.log("재정의");
+        }
+        annoFunc();
+
+        // const annoFunc=function(){
+        //     console.log("안돼!");
+        // }
+
+        const annoParam = function (title, content) {
+            console.log(title, content);
+            console.log(arguments);
+        }
+        annoParam("크리스마스", "나혼자..ㅠㅠ케빈과 함께");
+
+        const calc = function (su = 0, su2 = 0) {
+            return su + su2;
+        }
+        console.log(calc(10));
+    </script>
+
+    <h3>매개변수로 함수 전달하기</h3>
+    <p>
+        이벤트핸들러, js에서 제공하는 내장함수이용할때
+    </p>
+    <script>
+        function paramFunc3(title, fnTest) {
+            console.log(title);
+            if (typeof fnTest == 'function') {
+                fnTest();
+            } else {
+                throw new Error("두번째 매개변수는 함수만 가능합니다.");
+            }
+        }
+        paramFunc3("매개변수로 함수전달", function () { console.log("우와 신기하다") });
+        // paramFunc3("test", "test2");
+        paramFunc3("test", basicFunc)
+    </script>
+
+    <h2 id="target">이거클릭해봐</h2>
+    <script>
+        document.getElementById("target").addEventListener("click",
+            function () {
+                alert("클릭했네");
+            });
+        setTimeout(function () {
+            // alert("쉬는시간!");
+        })
+    </script>
+
+    <h3>화살표함수</h3>
+    <p>
+        표현식 : ()=>{}<br>
+        매개변수가 한개 : 변수명=>{ 로직 }
+        <br>
+        매개변수가 한개, 리턴값 : 변수명=>리턴값<br>
+        로직+반환형 : ()=>{ 로직 return 값;}
+        매개변수, 리턴값 : (변수명,변수명...)=>{ 로직; return 값; }
+    </p>
+    <script>
+        const arrowFunc = () => {
+            console.log("화살표함수");
+        }
+        arrowFunc();
+
+        const arroeParam = (name, age) => {
+            console.log(name);
+            console.log(age);
+        }
+        arroeParam("박종권", 25);
+
+        const arrowOneParam = title => {
+            console.log(title);
+        }
+        arrowOneParam("제목");
+
+        // const arrowReturn=()=>"반환값"
+        const arrowReturn = (su) => su > 19 ? "성인" : "미성년";
+        (su) => { return su >= 19 ? "성인" : "미성년"; }
+        console.log(arrowReturn(20));
+        console.log(arrowReturn(19));
+
+        const arrowReturnFunc = (title) => () => title + "호호호호";
+        console.log(arrowReturnFunc("케케케")());
+    </script>
+
+    <p>화살표함수는 arguments가 없다</p>
+    <script>
+        const arguTest = (data) => {
+            // console.log(arguments);
+        }
+        const arguTest2 = (a, ...arg) => {
+            console.log(a)
+            console.log(arg);
+        }
+        arguTest("너 있니?");
+        arguTest2(1, 2, 3, 4, 5);
+    </script>
+
+    <h3>함수내부 this 예약어 확인하기</h3>
+    <p>
+        function(){} : 함수를 소유한 객체, 호출한 객체를 this 저장-> this값을 바인딩처리할 수 있음
+        ()=>{} : this에 window객체를 저장 -> 바인딩 못함
+    </p>
+    <button id="btn">저장</button>
+    <script>
+        document.getElementById("btn").addEventListener("click",
+            //function(){
+            //     console.log(this);
+            // }
+            () => {
+                console.log(this);
+            })
+
+        const obj = {
+            name: "박종권",
+            thisTest: function () {
+                console.log(this);
+            },
+            arrowThis: () => {
+                console.log(this);
+            }
+        }
+        function testThis() {
+            console.log(this);
+        }
+        const testThis2 = () => {
+            console.log(this);
+        }
+        obj.thisTest();
+        obj.arrowThis();
+        testThis();
+        //this바인딩
+        testThis.call(obj);
+        testThis2.call(obj);
+    </script>
+
+    <h3>함수를 반환값으로 반환하기</h3>
+    <p>
+        function(){
+        <!-- return 값 -->
+        return function(){}
+        }
+    </p>
+    <script>
+        const returnFunc = () => {
+            const innerFunc = (msg) => {
+                console.log(msg);
+            }
+            return innerFunc;
+        }
+
+        const returnValue = returnFunc();
+        console.log(returnValue);
+        returnValue("우와 신기방기");
+    </script>
+
+    <h3>closure이용하기</h3>
+    <p>
+        함수 내부에 선언된 변수, 매개변수의 생명주기에 따라 호출하고 return할때까지 이용이 가능<br>
+        반환되는 함수에서 함수에서 선언된 변수나 매개변수를 이용하면 그 변수, 매개변수를 유지하는 것-> closure
+    </p>
+    <script>
+        const closureTest = () => {
+            let num = 10;
+            return () => {
+                console.log(num--);
+            }
+        }
+        // closureTest()();
+        const test3 = closureTest();
+        test3();
+        test3();
+        const test4 = closureTest();
+        test4();
+
+        const printMsg = (name) => {
+            return (msg) => {
+                console.log(name + " : " + msg);
+            }
+        }
+        const bsMsg = printMsg("BS");
+        const mjMsg = printMsg("MJ")
+        bsMsg("안녕")
+        mjMsg("헬로!")
+
+        //곱셉을 처리하는 기능
+        const multi = (su) => {
+            return (su1) => {
+                return su * su1
+            }
+        }
+        const four = multi(4);
+        console.log(four(3));
+    </script>
+
+    <h3>클릭한 횟수 기록</h3>
+    <h4 id="countTarget">0</h4>
+    <button onclick="count()">클릭</button>
+    <script>
+        // const tempCount = () => {
+        const count=((count)=>{
+            // let count = 0;
+            return () => {
+                document.getElementById("countTarget").innerText = ++count;
+            }
+        })(10);
+        // const count = tempCount();
+
+
+        // let cnt=0;
+        // const count=()=>{
+        //     //(1)
+        //     // const val = document.getElementById("countTarget").innerText;
+        //     // document.getElementById("countTarget").innerText = Number(val)+1;
+        //     //(2)
+        //     // document.getElementById("countTarget").innerHTML++;
+        //     //(3)
+        //     document.getElementById("countTarget").innerHTML=++cnt;
+        // }
+    </script>
+
+    <h3>첨부파일 등록기능</h3>
+    <div id="file-container">
+        <fieldset>
+            <legend>
+                첨부파일<span style="color: red;">첨부파일은 5개까지 가능</span>
+            </legend>
+            <button onclick="maxFive()">추가</button>
+            <div id="file-input">
+                <input type='file' name="upfile">
+            </div>
+        </fieldset>
+    </div>
+
+    <script>
+        // let cntFive=1;
+        const maxFive=((cntFive=0)=>()=>{
+            
+            if (cntFive++<5) {
+                document.getElementById("file-input").innerHTML += "<input type='file' name='upfile'>";
+            }else{
+                alert("첨부파일은 5개까지")
+            }
+        })(1)
+    </script>
+</body>
+
+</html>

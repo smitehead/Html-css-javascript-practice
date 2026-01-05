@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./jquerywork/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>jquery</h2>
+    <p>
+        자바스크립트 라이브러리
+        DOM객체를 다룰때 편리한 함수를 제공
+    </p>
+    <div id="container">
+        <p>바나나나?</p>
+        <p>바나나나?</p>
+        <p>바나나나?</p>
+        <p>바나나나?</p>
+        <p>바나나나?</p>
+        <p>바나나나?</p>
+
+    </div>
+    <script>
+        //jQuery객체 이용하기
+        $('p') // == document.querySelectorAll("p") 와 같다
+        console.log($('p'))
+        $('#container>p').html("바나 바나나나");
+    //     $("#container>p").css(
+    //     {   
+    //         "backgroundColor" : "yellow",
+    //         "color": "lime",
+    //         "fontSize" : "30px"
+    //     }
+    // )
+
+    $("#container>p").each((i,v)=>{
+        console.log(v)
+        $(v).css({
+            "backgroundColor" : "yellow",
+            "color": "lime",
+            "fontSize" : "30px"
+        })
+    })
+    </script>
+    <h3>태그 생성</h3>
+    <div id="container2"></div>
+    <button id="btn">태그생성</button>
+    <script>
+        $("#btn").click(()=>{
+        $("#container2").append($("<h3>").text("바나?바나나나"))
+        const $input=$("<input>").attr({
+                "type":"text",
+                "name":"id",
+                "placeholder":"아이디입력"
+            });
+            $("#container2").append($input);
+            
+        })
+    </script>
+</body>
+</html>

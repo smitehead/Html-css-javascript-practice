@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gdgd</title>
+</head>
+<body>
+    <h2>브라우저에서 영속성 있는 데이터를 저장하기</h2>
+    <p>LocalStorage , SessionStorage 를 제공<br>
+        LocalStorage : 브라우저를 종료해도 데이터를 유지<br>
+        SessionStorage : 브라우저를 종료하면 데이터를 삭제<br>
+    </p>
+    <p>
+        key : value형식으로 저장
+    </p>
+    <script>
+        sessionStorage.setItem("id","admin")
+        localStorage.setItem("email","banan@banana.ba")
+
+        sessionStorage.setItem("data",JSON.stringify([{name:"유병승",age : 19},{name:"바나나",age:12}]))
+        //JSON.stringify 를 사용하면 객체를 전송할때 json형식으로 변형해서 보내줌 json형식으로 안하면 고장남
+        //console.log(JSON.parse(sessionStorage.getItem("data")))이것처럼
+        //JSON.parse를 사용하면 문자열로 받은 json형식을 다시 객체 형식으로 받을수 있다
+        //이걸로 foreach같은거 사용해서 데이터 뽑아내기가 가능해진다
+        
+
+    </script>
+    <a href="./01_basic.html">이동</a>
+</body>
+</html>

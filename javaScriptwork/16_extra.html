@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>promise객체 활용하기</h3>
+   </script>
+    <div id="menu"></div>
+    <script>
+        const order=[{"menu":"아이스아메리카노",ms:1000},{"menu":"돌체라떼",ms:3000},{"menu":"아이스티",ms:500}]
+
+        // function nonPromise(order=[]){
+        //     setTimeout(()=>{
+        //         menu.innerHTML+=`<h1>${order[0].menu} ${order[0].ms}ms<h1>`;
+        //         setTimeout(()=>{
+        //             menu.innerHTML+=`<h1>${order[1].menu} ${order[1].ms}ms<h1>`;
+        //             setTimeout(()=>{
+        //                 menu.innerHTML+=`<h1>${order[2].menu} ${order[2].ms}ms<h1>`;
+        //             },order[2].ms)
+        //         },order[1].ms)
+        //     },order[0].ms)
+        // }
+        // nonPromise(order);
+        // for(let i=0;i<order.length;i++){
+        //     setTimeout(()=>{
+        //         menu.innerHTML+=`<h1>${order[i].menu} ${order[i].ms}ms<h1>`;
+        //     },order[i].ms);
+        // }
+    </script>
+    <script>
+        //프로미스객체 이용하기
+        const result=new Promise((resolve,reject)=>{
+            console.log("기본 프로미스 실행");
+            //비동기함수를 호출
+            setTimeout(()=>{
+                console.log("첫번째 비동기 함수");
+                const data="전달할 값";
+                resolve(data);
+                // reject(new Error("제대로 처리하지못함"));
+            },1000);
+            
+        })
+        result.then((v)=>{
+            console.log("test");
+            console.log(v);
+        //    const p=new Promise((reoslve,reject)=>{
+            // setTimeout(()=>{
+            //     console.log("두번째 비동기 함수")
+            // },500)})
+            // return p;
+            return v+"추가 값 설정";
+        }).then((p)=>{
+            console.log(p);
+            // setTimeout(() => {
+            //     console.log("세번째 비동기 함수");
+            // }, 100);
+        })
+    </script>
+    <div id="menu2"></div>
+    <script>
+        function promiseOrder(menu,ms) {
+            return new Promise((resolve,reject)=>{
+                setTimeout(() => {
+                    resolve(`<h2>${menu} ${ms}ms</h2>`);
+                }, ms);
+            })
+        }
+        promiseOrder(order[0].menu,order[0].ms)
+        .then(msg=>{
+            menu2.innerHTML+=msg;
+            return promiseOrder(order[1].menu,order[1].ms);
+        }).then(msg=>{
+            menu2.innerHTML+=msg;
+            return promiseOrder(order[2].menu,order[2].ms);
+        })
+        .then(msg=>{
+            menu2.innerHTML+=msg;
+        });
+    </script>
+
+    <p>async , await 예약어</p>
+    <script>
+        async function asyncTest(order) {
+            for(const o of order) {
+                menu2.innerHTML+= await promiseOrder(o.menu,o.ms)
+            }
+        }
+        asyncTest(order)
+    </script>
+
+    <h2>generatior 함수</h2>
+    <p>
+        특정한 값을 순차적으로 반환해주는 함수 <br>
+        비동기 함수를 동기화 처리할때 function*함수명() {}
+        const test = function*(){}
+    </p>
+  <script>
+        function* generatorTest(title="basic"){
+            let count=0;
+            while(true){
+                yield `${title}_${count++}`;
+            }
+        }
+        const studentNoGen=generatorTest("std");
+        console.log(studentNoGen);
+        console.log(studentNoGen.next().value);
+        console.log(studentNoGen.next().value);
+        console.log(studentNoGen.next().value);
+        console.log(studentNoGen.next().value);
+        console.log(studentNoGen.next().value);
+        console.log(studentNoGen.next().value);
+
+        function* genTest2(){
+            let [total,pre]=[0,1];
+            while(true){
+                yield total;
+                [total,pre]=[pre,pre+total];
+            }
+        }
+        const genTest=genTest2();
+        console.log(genTest.next().value);
+        console.log(genTest.next().value);
+        console.log(genTest.next().value);
+        console.log(genTest.next().value);  
+        console.log(genTest.next().value); 
+        console.log(genTest.next().value); 
+    </script>
+    <div id="poke"></div>
+    <script>
+        //비동기요청 -> ajax
+        fetch("https://pokeapi.co/api/v2/pokemon/ditto")
+        .then(response=>{
+            if(!response.ok){
+                throw new Error("서버에 접속할 수 없습니다.")
+            }
+            return response.json();
+        }).then(data=>{
+            console.log(data);
+            const $div=document.createElement("div");
+            const $ul=document.createElement("ul");
+            const $nameLi=document.createElement("li");
+            $nameLi.innerText=`이름 : ${data.name}`;
+            $ul.appendChild($nameLi);
+            $div.appendChild($ul);
+            const $img=document.createElement("img");
+            $img.src=data.sprites.front_default;
+            $div.appendChild($img);
+            poke.appendChild($div);
+        });
+
+        (async ()=>{
+const response=await fetch("https://pokeapi.co/api/v2/pokemon/tropius")
+            if(!response.ok) {
+
+            }
+            const data=await response.json();
+
+            const $div=document.createElement("div");
+            const $ul=document.createElement("ul");
+            const $nameLi=document.createElement("li");
+            $nameLi.innerText=`이름 : ${data.name}`;
+            $ul.appendChild($nameLi);
+            $div.appendChild($ul);
+            const $img=document.createElement("img");
+            $img.src=data.sprites.front_default;
+            $div.appendChild($img);
+            poke.appendChild($div);
+        })()
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+﻿div id="container" 
+input class="data"
+button
+버튼을 눌렀을때 input.data에 있는 값을 
+가져와 div#container에 출력하기
+
+button
+div class="target" 
+ 우와 자바스크립트 재미있다.
+버튼을 눌렀을때 div.target의 배경색을
+magenta로 변경하기
+
+

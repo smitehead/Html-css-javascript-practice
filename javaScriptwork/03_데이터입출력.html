@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h3>html페이지의 특정 태그나 console창, 페이지전체에 필요한 데이터를 출력</h3>
+    <p>
+        동적으로 페이지에 데이처 출력
+        document.write() / HTMLElement.innerHTML /
+        innerText속성 이용
+    </p>
+    <script>
+        document.write("js로 페이지에 데이터 추가하기")
+        document.write("<h3>h3 태그로 출력</h3>")
+    </script>
+    <div id="container"></div>
+    <button onclick="inputData()">출력</button>
+    <script>
+        //innerHTML / innerText 속성을 이용
+        //innerHTML : 태그방식의 문자열을 태그로 해석해서 출력
+        //innerText : 태그방식의 문자열을 문자열로 해석해서 출력
+        document.getElementById("container").innerHTML = "<h3>나는 태그</h3>"
+        document.getElementById("container").innerText = "<h3>나는 태그</h3>"
+        function inputData() {
+            var data = "<script>alert('안녕');<";
+            data += "/script>";
+            document.getElementById("container").innerHTML = data;
+        }
+    </script>
+
+    <h3>데이터 출력하기</h3>
+    <p>
+        변수에 저장된 값을 확인하거나 로직상 에러메시지를 출력할때 -> 디버깅용
+    </p>
+    <script>
+        console.log("내용");
+        var test = "박종권";
+        console.log(test);
+
+        console.warn("경고경고");
+        console.error("error!!");
+
+        //객체의 세부내용을 출력하는 함수
+        //dir()
+        const e = document.getElementById("container");
+        console.log(e);
+        console.dir(e);
+        console.table(e);
+        const obj = { name: "박종권", age: 19, height: 180.5 }
+        console.log(obj);
+        console.table(obj);
+    </script>
+
+    <h3>알림창을 출력하기</h3>
+    <script>
+        window.alert("알림창 출력");
+    </script>
+
+    <h3>데이터 입력받기</h3>
+    <script>
+        // const result=confirm("너는 학생이니?");
+        // console.log(result);
+        // const result2=prompt("이름 ")
+        // console.log(result2);
+    </script>
+    <input type="text" name="msg">
+    <textarea name="info" id="info"></textarea>
+    <button onclick="inputValueCheck()">저장</button>
+    <script>
+        function inputValueCheck() {
+            const result = document.getElementsByName("msg")[0].value
+            console.log(result);
+            // const result2 = document.querySelector("#info").value;
+            // console.log(result2);
+            document.querySelector("#info").value = result;
+        }
+    </script>
+
+    <br>
+
+    <input type="checkbox" name="hobby" value="학교" class="hobby">학교
+    <input type="checkbox" name="hobby" value="종이" class="hobby">종이
+    <input type="checkbox" name="hobby" value="땡땡땡" class="hobby">땡땡땡
+
+    <input type="text" name="outputhobby">
+    <button onclick="inputchecked()">저장</button>
+
+    <script>
+        function inputchecked() {
+            var text = "";
+
+            document.querySelectorAll('.hobby').forEach(e=>{
+                if(e.checked) text+=e.value+" ";
+            })
+            // for (let index = 0; index < document.getElementsByClassName("hobby").length; index++) {
+
+            //     if (document.getElementsByName("hobby")[index].checked) {
+            //         text += document.getElementsByName("hobby")[index].value;
+            //     }
+            // }
+            document.getElementsByName("outputhobby")[0].value = text;
+        }
+    </script>
+
+    <br><br>
+
+    <div id="container"></div>
+    <input type="text" class="data" value="짜잔형이 좋아요">
+    <button onclick="inputbutton()">왜</button>
+
+    <script>
+        function inputbutton() {
+            const result3= document.getElementsByName("data").value;
+         document.getElementById("#container").innerHTML = result3;
+        }
+    </script>
+</body>
+
+</html>
